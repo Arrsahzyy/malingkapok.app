@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Slider } from "@/components/ui/slider";
 import { toast } from "sonner";
+import MapComponent from "@/components/MapComponent";
 
 const Demo = () => {
   const [isPlaying, setIsPlaying] = useState(false);
@@ -21,10 +22,10 @@ const Demo = () => {
   };
 
   const mockRoute = [
-    { lat: -6.2088, lng: 106.8456, time: "08:00", speed: 0 },
-    { lat: -6.2100, lng: 106.8470, time: "08:15", speed: 35 },
-    { lat: -6.2150, lng: 106.8500, time: "08:30", speed: 40 },
-    { lat: -6.2200, lng: 106.8550, time: "08:45", speed: 30 },
+    { lat: -5.3586, lng: 105.3142, time: "08:00", speed: 0 },
+    { lat: -5.3590, lng: 105.3150, time: "08:15", speed: 35 },
+    { lat: -5.3600, lng: 105.3160, time: "08:30", speed: 40 },
+    { lat: -5.3610, lng: 105.3170, time: "08:45", speed: 30 },
   ];
 
   return (
@@ -59,30 +60,22 @@ const Demo = () => {
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
-                  {/* Map Placeholder */}
+                  {/* Map with OpenStreetMap */}
                   <div className="relative aspect-video bg-muted rounded-lg overflow-hidden border border-border">
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <div className="text-center space-y-4">
-                        <MapPin className="w-16 h-16 mx-auto text-primary animate-pulse-glow" />
-                        <div>
-                          <p className="font-semibold">Demo Map View</p>
-                          <p className="text-sm text-muted-foreground">
-                            Integrasi Mapbox akan ditampilkan di sini
-                          </p>
-                        </div>
-                      </div>
-                    </div>
+                    <MapComponent motorStatus={motorStatus} />
                     
-                    {/* Mock Route Overlay */}
-                    <div className="absolute top-4 left-4 bg-card/90 backdrop-blur-sm rounded-lg p-4 border border-border">
+                    {/* Status Overlay */}
+                    <div className="absolute top-4 left-4 bg-card/95 backdrop-blur-sm rounded-lg p-4 border border-border shadow-lg z-[1000]">
                       <div className="flex items-center space-x-2 mb-2">
-                        <div className="w-3 h-3 rounded-full bg-success animate-pulse"></div>
-                        <span className="text-sm font-medium">Motor Aktif</span>
+                        <div className={`w-3 h-3 rounded-full ${motorStatus === "active" ? "bg-success animate-pulse" : "bg-warning"}`}></div>
+                        <span className="text-sm font-medium">
+                          {motorStatus === "active" ? "Motor Aktif" : "Motor Immobilized"}
+                        </span>
                       </div>
                       <div className="text-xs text-muted-foreground space-y-1">
-                        <p>Lokasi: Jakarta Selatan</p>
-                        <p>Kecepatan: 35 km/jam</p>
-                        <p>Status: {motorStatus === "active" ? "Berjalan" : "Immobilized"}</p>
+                        <p>Lokasi: Institut Teknologi Sumatera</p>
+                        <p>Kecepatan: {motorStatus === "active" ? "0 km/jam (Parkir)" : "0 km/jam (Off)"}</p>
+                        <p>Status: {motorStatus === "active" ? "Berjalan Normal" : "Immobilized"}</p>
                       </div>
                     </div>
                   </div>
