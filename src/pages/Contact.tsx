@@ -83,7 +83,7 @@ const Contact = () => {
                       id="name"
                       value={formData.name}
                       onChange={(e) => setFormData({...formData, name: e.target.value})}
-                      placeholder="John Doe"
+                      placeholder="Urwah Abdul"
                       required
                     />
                   </div>
@@ -95,7 +95,7 @@ const Contact = () => {
                       type="email"
                       value={formData.email}
                       onChange={(e) => setFormData({...formData, email: e.target.value})}
-                      placeholder="john@example.com"
+                      placeholder="urwahabdul@example.com"
                       required
                     />
                   </div>
@@ -178,8 +178,8 @@ const Contact = () => {
                     </div>
                     <div>
                       <h3 className="font-semibold mb-1">Email</h3>
-                      <a href="mailto:info@malingkapok.id" className="text-muted-foreground hover:text-primary">
-                        info@malingkapok.id
+                      <a href="mailto:malingkapok19@gmail.com" className="text-muted-foreground hover:text-primary">
+                        malingkapok19@gmail.com
                       </a>
                       <p className="text-sm text-muted-foreground mt-1">
                         Untuk pertanyaan umum dan support
